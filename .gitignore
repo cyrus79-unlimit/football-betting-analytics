@@ -12,7 +12,7 @@ venv/
 env/
 ENV/
 
-# Data Files (Don't commit large raw CSVs or API keys)
+# Data Files
 data/raw/*
 data/processed/*
 !.gitkeep

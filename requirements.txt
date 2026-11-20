@@ -3,3 +3,6 @@ numpy
 requests
 beautifulsoup4
 scikit-learn
+typing
+pyarrow
+openpyxl
