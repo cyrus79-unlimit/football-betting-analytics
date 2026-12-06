@@ -13,8 +13,10 @@ env/
 ENV/
 
 # Data Files
-data/raw/*
+data/*
+!data/processed/
 data/processed/*
+!data/processed/integrated_results_odds.csv
 !.gitkeep
 
 # Operating System files
