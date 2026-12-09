@@ -26,7 +26,7 @@ def load_data():
     hist_df = prepare_historical_epl(str(csv_path))
 
     # Fetch and normalize live Polymarket EPL 1X2 markets
-    raw_pm = PolymarketScraper().fetch_football_markets(limit=50)
+    raw_pm = PolymarketScraper().fetch_football_markets(limit=200)
     pm_1x2 = PolymarketScraper.build_match_1x2_table(raw_pm)
     pm_epl = prepare_polymarket_epl(pm_1x2, hist_df=hist_df)
     if not pm_epl.empty:

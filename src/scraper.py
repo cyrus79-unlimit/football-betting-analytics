@@ -43,18 +43,18 @@ def _classify_market(question: str, event_slug: str) -> Tuple[str, Optional[str]
         if "win on 202" not in q_lower and "end in a draw" not in q_lower:
             return "futures", None, None, None
 
-    # Draw sub-market: "Will <Team A> vs. <Team B> end in a draw?"
+    # Draw sub-market: "Will Team A vs. Team B end in a draw?"
     draw_match = re.match(r"^will\s+(.+?)\s+vs\.?\s+(.+?)\s+end in a draw\??$", q_lower)
     if draw_match:
         t1 = re.sub(r"\s+on\s+\d{4}-\d{2}-\d{2}$", "", draw_match.group(1)).strip()
         t2 = re.sub(r"\s+on\s+\d{4}-\d{2}-\d{2}$", "", draw_match.group(2)).strip()
         return "match_1x2", t1, t2, "draw"
 
-    # Win sub-market: "Will <Team> win on YYYY-MM-DD?" or "Will <Team> win..."
+    # Win sub-market: "Will Team win on YYYY-MM-DD?" or "Will Team win..."
     win_match = re.match(r"^will\s+(.+?)\s+win(?:\s+on\s+\d{4}-\d{2}-\d{2})?\??$", q_lower)
     if win_match:
         team = win_match.group(1).strip()
-        # Try to pull both teams from event_slug if formatted like epl-cry-rso-2026-11-26
+        # Try to pull both teams from event_slug
         slug_parts = slug_lower.split("-")
         if len(slug_parts) >= 4:
             return "match_1x2", team, slug_parts[2], "win_candidate"
